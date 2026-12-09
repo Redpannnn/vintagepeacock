@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { MailOpen } from "lucide-react";
 import { ASSET, COVER_LAYOUT } from "@/lib/config";
 import { useCoverRect } from "./useCoverRect";
@@ -12,9 +13,8 @@ type CoverSlideProps = {
 
 /**
  * Slide 1 — Cover undangan.
- * Gambar rumah wayang serenity + nama tamu tepat di bawah teks
- * "Kepada Yth." milik gambar + tombol kecil "Buka" di atas gambar rumah.
- * Setelah dibuka, komponen ini di-unmount permanen (slide 1 tidak muncul lagi).
+ * Mendukung latar video (.mp4) maupun gambar (.jpg) + nama tamu tepat di bawah teks
+ * "Kepada Yth." + tombol kecil "Buka".
  */
 export default function CoverSlide({ guestName, onOpen }: CoverSlideProps) {
   const { ref, rect } = useCoverRect(
@@ -23,7 +23,16 @@ export default function CoverSlide({ guestName, onOpen }: CoverSlideProps) {
     "auto"
   );
 
-  // Posisi overlay mengikuti koordinat gambar (persen dari tinggi natural)
+  const [srcIdx, setSrcIdx] = useState(0);
+
+  useEffect(() => {
+    setSrcIdx(0);
+  }, []);
+
+  const currentSrc = ASSET.cover[srcIdx] ?? ASSET.cover[0];
+  const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(currentSrc);
+
+  // Posisi overlay mengikuti koordinat media (persen dari tinggi natural)
   const nameTop = COVER_LAYOUT.nameTopPct * rect.dispH - rect.offY;
   const buttonTop = COVER_LAYOUT.buttonTopPct * rect.dispH - rect.offY;
   const nameSize = Math.max(26, Math.round(84 * rect.scale));
@@ -35,13 +44,32 @@ export default function CoverSlide({ guestName, onOpen }: CoverSlideProps) {
       role="dialog"
       aria-label="Cover undangan"
     >
-      <SmartImage
-        srcs={ASSET.cover}
-        alt="Cover undangan Maestro & Farida"
-        eager
-        className="absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 select-none"
-        style={{ width: rect.dispW, height: rect.dispH }}
-      />
+      {isVideo ? (
+        <video
+          key={currentSrc}
+          src={currentSrc}
+          onError={() => {
+            if (srcIdx < ASSET.cover.length - 1) {
+              setSrcIdx((prev) => prev + 1);
+            }
+          }}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="pointer-events-none absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 select-none object-cover"
+          style={{ width: rect.dispW, height: rect.dispH }}
+        />
+      ) : (
+        <SmartImage
+          srcs={ASSET.cover}
+          alt="Cover undangan Maestro & Farida"
+          eager
+          className="absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 select-none"
+          style={{ width: rect.dispW, height: rect.dispH }}
+        />
+      )}
 
       {/* Nama tamu — persis di bawah "Kepada Yth." */}
       <div
