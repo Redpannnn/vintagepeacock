@@ -82,9 +82,9 @@ export const COVER_LAYOUT = {
   natW: 1080,
   natH: 1920,
   /** Tepi-atas nama tamu — persis di bawah teks "Kepada Yth." */
-  nameTopPct: 0.55,
+  nameTopPct: 0.9,
   /** Tepi-atas tombol Buka — di atas gambar rumah (puncak joglo ±67%) */
-  buttonTopPct: 0.6,
+  buttonTopPct: 0.98,
 };
 
 /**
