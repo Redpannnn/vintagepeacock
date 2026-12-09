@@ -9,37 +9,31 @@ const CDN_M =
   "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/Maestro-Septi";
 const RAW_W =
   "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/VINTAGE-PEACOCK";
-
-/**
- * Semua aset di-bundle lokal di public/wayang-assets/ supaya hasil deploy
- * (Cloudflare Workers/Pages) self-hosted & di-CDN Cloudflare — cepat dan
- * bebas limit jsDelivr (20MB/file) / rate-limit raw.githubusercontent.
- * Urutan chain: lokal → jsDelivr → raw GitHub.
- */
-const LOCAL = "/wayang-assets";
+const RAW_M =
+  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/Maestro-Septi";
 
 export const ASSET = {
-  /** Slide 1 — cover undangan (gambar rumah + Kepada Yth.) */
-  cover: [`${LOCAL}/SLIDE1.mp4`, `${CDN_W}/SLIDE1.mp4`, `${RAW_W}/SLIDE1.mp4`],
-  /** Slide 2 — video pembuka (±24MB, jsDelivr menolak >20MB) */
-  hero: [`${LOCAL}/SLIDE2.mp4`, `${CDN_W}/SLIDE2.mp4`, `${RAW_W}/SLIDE2.mp4`],
+  /** Slide 1 — cover undangan (video mp4) */
+  cover: [`${CDN_W}/SLIDE1.mp4`, `${RAW_W}/SLIDE1.mp4`],
+  /** Slide 2 — video pembuka (±24MB, fallback ke RAW jika jsDelivr limit 20MB) */
+  hero: [`${CDN_W}/SLIDE2.mp4`, `${RAW_W}/SLIDE2.mp4`],
 
-  slide3: [`${LOCAL}/SLIDE3.jpg`, `${CDN_W}/SLIDE3.jpg`],
-  slide4: [`${LOCAL}/SLIDE4.jpg`, `${CDN_W}/SLIDE4.jpg`],
-  slide6: [`${LOCAL}/SLIDE5.jpg`, `${CDN_W}/SLIDE5.jpg`],
+  slide3: [`${CDN_W}/SLIDE3.jpg`, `${RAW_W}/SLIDE3.jpg`],
+  slide4: [`${CDN_W}/SLIDE4.jpg`, `${RAW_W}/SLIDE4.jpg`],
+  slide6: [`${CDN_W}/SLIDE5.jpg`, `${RAW_W}/SLIDE5.jpg`],
 
-  /** Wallpaper gift & RSVP (BG.jpg tidak ada di repo aset → pakai BG lokal) */
-  bg: [`${LOCAL}/BG.jpg`, `${CDN_W}/BG.jpg`],
+  /** Wallpaper gift & RSVP */
+  bg: [`${CDN_W}/BG.jpg`, `${RAW_W}/BG.jpg`],
 
-  slide10: [`${LOCAL}/CLOSING.jpg`, `${CDN_W}/CLOSING.jpg`],
+  slide10: [`${CDN_W}/CLOSING.jpg`, `${RAW_W}/CLOSING.jpg`],
 
   /** Foto galeri — masing-masing punya fallback chain sendiri */
   gallery: [
-    [`${LOCAL}/gallery/4.jpg`, `${CDN_M}/4.jpg`],
-    [`${LOCAL}/gallery/5.jpg`, `${CDN_M}/5.jpg`],
-    [`${LOCAL}/gallery/6.jpg`, `${CDN_M}/6.jpg`],
-    [`${LOCAL}/gallery/7.jpg`, `${CDN_M}/7.jpg`],
-    [`${LOCAL}/gallery/8.jpg`, `${CDN_M}/8.jpg`],
+    [`${CDN_M}/4.jpg`, `${RAW_M}/4.jpg`],
+    [`${CDN_M}/5.jpg`, `${RAW_M}/5.jpg`],
+    [`${CDN_M}/6.jpg`, `${RAW_M}/6.jpg`],
+    [`${CDN_M}/7.jpg`, `${RAW_M}/7.jpg`],
+    [`${CDN_M}/8.jpg`, `${RAW_M}/8.jpg`],
   ],
 } as const;
 
@@ -81,8 +75,8 @@ export const GIFT_ADDRESS =
   "Jl. Supriyadi, RT 10, RW 02, Ds. Margoagung, Kec. Sumberrejo, Kab. Bojonegoro, Jawa Timur";
 
 /**
- * Posisi overlay di SLIDE1.jpg (1080x1920) — cover undangan.
- * Semua nilai dalam persen terhadap ukuran natural gambar.
+ * Posisi overlay di SLIDE1.mp4 (1080x1920) — cover undangan.
+ * Semua nilai dalam persen terhadap ukuran natural media.
  */
 export const COVER_LAYOUT = {
   natW: 1080,
