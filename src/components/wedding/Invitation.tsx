@@ -6,24 +6,19 @@ import { ASSET } from "@/lib/config";
 import CoverSlide from "./CoverSlide";
 import VideoHero from "./VideoHero";
 import ImageSlide from "./ImageSlide";
-import CountdownSlide from "./CountdownSlide";
 import GiftGallerySlide from "./GiftGallerySlide";
 import RsvpSlide from "./RsvpSlide";
 
 /**
  * Urutan slide:
- *  1.  Cover SLIDE1.jpg — fixed overlay, HILANG PERMANEN setelah tombol Buka
- *  2.  SLIDE2.mp4 — video pembuka (hero)
- *  3.  SLIDE3.jpg — We Found Love (QS. Ar-Rum: 21)
- *  4.  SLIDE4.jpg — Bride & Groom
- *  5.  SLIDE5.jpg — Save The Date + countdown akad
- *  6.  SLIDE6.jpg — Akad & Resepsi
- *  7.  SLIDE7.jpg — Our Story
- *  8.  BG — Gift & Gallery
- *  9.  BG — RSVP
- *  10. SLIDE10.jpg — Penutup
- *
- * Slide 2 sampai akhir cukup di-scroll ke bawah.
+ *  1. Cover SLIDE1.mp4 — fixed overlay, HILANG PERMANEN setelah tombol Buka
+ *  2. SLIDE2.mp4 — video pembuka (hero)
+ *  3. SLIDE3.jpg — We Found Love (QS. Ar-Rum: 21)
+ *  4. SLIDE4.jpg — Bride & Groom
+ *  5. SLIDE5.jpg (ASSET.slide6) — Akad & Resepsi
+ *  6. BG — Gift & Gallery
+ *  7. BG — RSVP
+ *  8. SLIDE10.jpg — Penutup
  */
 export default function Invitation() {
   const searchParams = useSearchParams();
@@ -85,22 +80,16 @@ export default function Invitation() {
           {/* Slide 4 — Bride & Groom */}
           <ImageSlide srcs={ASSET.slide4} alt="Bride & Groom — Maestro & Farida" />
 
-          {/* Slide 5 — Save The Date + countdown akad */}
-          <CountdownSlide />
-
-          {/* Slide 6 — Akad Nikah & Resepsi */}
+          {/* Akad Nikah & Resepsi (memakai SLIDE5.jpg dari ASSET.slide6) */}
           <ImageSlide srcs={ASSET.slide6} alt="Detail acara akad nikah dan resepsi" />
 
-          {/* Slide 7 — Our Story */}
-          <ImageSlide srcs={ASSET.slide7} alt="Our Story — perjalanan Maestro & Farida" />
-
-          {/* Slide 8 — Gift & Gallery */}
+          {/* Gift & Gallery */}
           <GiftGallerySlide />
 
-          {/* Slide 9 — RSVP */}
+          {/* RSVP */}
           <RsvpSlide guestName={guestName} />
 
-          {/* Slide 10 — Penutup */}
+          {/* Penutup */}
           <ImageSlide srcs={ASSET.slide10} alt="Penutup — terima kasih Maestro & Farida" />
         </main>
       )}
