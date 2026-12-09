@@ -4,11 +4,11 @@
  */
 
 const CDN_W =
-  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/WAYANG-SERENITY";
+  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/VINTAGE-PEACOCK";
 const CDN_M =
   "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/Maestro-Septi";
 const RAW_W =
-  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/WAYANG-SERENITY";
+  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/VINTAGE-PEACOCK";
 
 /**
  * Semua aset di-bundle lokal di public/wayang-assets/ supaya hasil deploy
@@ -20,20 +20,18 @@ const LOCAL = "/wayang-assets";
 
 export const ASSET = {
   /** Slide 1 — cover undangan (gambar rumah + Kepada Yth.) */
-  cover: [`${LOCAL}/SLIDE1.jpg`, `${CDN_W}/SLIDE1.jpg`, `${RAW_W}/SLIDE1.jpg`],
+  cover: [`${LOCAL}/SLIDE1.mp4`, `${CDN_W}/SLIDE1.mp4`, `${RAW_W}/SLIDE1.mp4`],
   /** Slide 2 — video pembuka (±24MB, jsDelivr menolak >20MB) */
   hero: [`${LOCAL}/SLIDE2.mp4`, `${CDN_W}/SLIDE2.mp4`, `${RAW_W}/SLIDE2.mp4`],
 
   slide3: [`${LOCAL}/SLIDE3.jpg`, `${CDN_W}/SLIDE3.jpg`],
   slide4: [`${LOCAL}/SLIDE4.jpg`, `${CDN_W}/SLIDE4.jpg`],
-  slide5: [`${LOCAL}/SLIDE5.jpg`, `${CDN_W}/SLIDE5.jpg`],
-  slide6: [`${LOCAL}/SLIDE6.jpg`, `${CDN_W}/SLIDE6.jpg`],
-  slide7: [`${LOCAL}/SLIDE7.jpg`, `${CDN_W}/SLIDE7.jpg`],
+  slide6: [`${LOCAL}/SLIDE5.jpg`, `${CDN_W}/SLIDE5.jpg`],
 
   /** Wallpaper gift & RSVP (BG.jpg tidak ada di repo aset → pakai BG lokal) */
   bg: [`${LOCAL}/BG.jpg`, `${CDN_W}/BG.jpg`],
 
-  slide10: [`${LOCAL}/SLIDE10.jpg`, `${CDN_W}/SLIDE10.jpg`],
+  slide10: [`${LOCAL}/CLOSING.jpg`, `${CDN_W}/CLOSING.jpg`],
 
   /** Foto galeri — masing-masing punya fallback chain sendiri */
   gallery: [
